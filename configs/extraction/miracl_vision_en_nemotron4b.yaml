@@ -1,0 +1,23 @@
+# MIRACL-VISION data are supplied through the runtime data-root argument.
+# This public example follows main. Pin immutable revisions for archival runs.
+schema: reli.extract.v1
+artifact_type: evaluation
+
+dataset:
+  kind: miracl_vision
+  id: nvidia/miracl-vision
+  split: en
+  revision: main
+
+backbone:
+  key: nemotron4b
+  revision: main
+  page_token_mode: all_valid
+  use_fast: true
+  attention_impl: sdpa
+  max_num_visual_tokens: 1280
+
+extraction:
+  page_batch_size: 1
+  query_batch_size: 16
+  tokens_per_shard: 250000

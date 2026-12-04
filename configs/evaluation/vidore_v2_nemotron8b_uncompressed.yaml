@@ -1,0 +1,11 @@
+schema: reli.evaluate.v1
+system: uncompressed
+backbone: nemotron8b
+suite: vidore_v2
+datasets:
+  - {name: biomedical_lectures_v2, artifact_subdir: vidore_v2/biomedical_lectures_v2}
+  - {name: economics_reports_v2, artifact_subdir: vidore_v2/economics_reports_v2}
+  - {name: esg_reports_human_labeled_v2, artifact_subdir: vidore_v2/esg_reports_human_labeled_v2}
+  - {name: esg_reports_v2, artifact_subdir: vidore_v2/esg_reports_v2}
+retrieval: {candidate_budget: 100, query_feature_budget: 70, page_batch_size: 32, reconstruction_chunk_tokens: 8192, reconstruction_backend: triton, rank_limit: 5}
+latency: {query_limit: 100, warmup_limit: 50, selection_seed: 20260715, repeat_seeds: [20260715, 20260716, 20260717]}

@@ -1,0 +1,16 @@
+schema: reli.build-index.v1
+backbone: nemotron8b
+access_budget: 8
+recovery_budget: 32
+page_feature_budget: 1500
+
+aggregation:
+  pooling: sum_log1p
+
+bm25:
+  k1: 1.5
+  b: 0.75
+
+recovery_store:
+  index_dtype: int16
+  value_dtype: float16

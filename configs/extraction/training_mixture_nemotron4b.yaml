@@ -1,0 +1,45 @@
+# This template records the complete sixteen-source ReLI training mixture.
+# This public example follows main. Pin immutable revisions for archival runs.
+schema: reli.extract.v1
+artifact_type: training
+
+dataset:
+  kind: training
+  sources:
+    - colpali__pdf
+    - colpali__docvqa
+    - colpali__tatdqa
+    - colpali__infographic_vqa
+    - colpali__arxiv_qa
+    - visrag_indomain__PlotQA
+    - visrag_indomain__ArxivQA
+    - visrag_indomain__InfoVQA
+    - visrag_indomain__MP-DocVQA
+    - visrag_indomain__SlideVQA
+    - visrag_indomain__ChartQA
+    - visrag_synthetic__NeurIPS
+    - visrag_synthetic__Manuallib
+    - visrag_synthetic__Textbooks
+    - visrag_synthetic__ICML
+    - vdr__en
+  revisions:
+    vidore/colpali_train_set: main
+    openbmb/VisRAG-Ret-Train-In-domain-data: main
+    openbmb/VisRAG-Ret-Train-Synthetic-data: main
+    llamaindex/vdr-multilingual-train: main
+  seed: 42
+  max_queries_per_target_page: 3
+  invalid_row_policy: skip
+
+backbone:
+  key: nemotron4b
+  revision: main
+  page_token_mode: all_valid
+  use_fast: true
+  attention_impl: sdpa
+  max_num_visual_tokens: 1280
+
+extraction:
+  page_batch_size: 1
+  query_batch_size: 16
+  tokens_per_shard: 100000

@@ -1,0 +1,7 @@
+include README.md
+include pyproject.toml
+recursive-include configs *.md *.yaml
+recursive-include docs *.md
+recursive-include examples *.md *.py
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod] .DS_Store

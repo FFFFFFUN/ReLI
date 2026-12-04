@@ -1,0 +1,22 @@
+# Runnable single-dataset ViDoRe example. Pin immutable revisions for archival runs.
+schema: reli.extract.v1
+artifact_type: evaluation
+
+dataset:
+  kind: vidore
+  id: vidore/arxivqa_test_subsampled
+  split: test
+  revision: main
+
+backbone:
+  key: colqwen25
+  revision: main
+  page_token_mode: all_valid
+  use_fast: true
+  attention_impl: sdpa
+  max_num_visual_tokens: 1280
+
+extraction:
+  page_batch_size: 4
+  query_batch_size: 64
+  tokens_per_shard: 100000

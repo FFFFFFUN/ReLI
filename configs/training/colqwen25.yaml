@@ -1,0 +1,39 @@
+schema: reli.train.v1
+backbone: colqwen25
+selected_recovery_budget: 16
+
+sae:
+  dictionary_size: 16384
+  maximum_recovery_budget: 32
+  dead_threshold_steps: 4000
+
+boundary_adaptation:
+  start_budget: 32
+  end_budget: 8
+  anneal_fraction: 0.7
+  schedule: linear
+  companion_multiplier: 4.0
+  companion_weight: 0.125
+
+fixed_reconstruction:
+  budgets: [8, 16, 32]
+  weights: [1.0, 0.75, 0.35]
+  coefficient: 1.0
+
+evidence_guided_reconstruction:
+  current_coefficient: 0.025
+  fixed_coefficient: 0.05
+  sampling_fraction: 0.1
+  sampling_threshold: 1.0
+
+optimization:
+  optimizer: adamw
+  learning_rate: 0.0003
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+  batch_size: 4096
+  epochs: 5
+  warmup_steps: 1000
+  gradient_clip_norm: 1.0
+  auxiliary_loss_coefficient: 0.03125
+  seed: 42
