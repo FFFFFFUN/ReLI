@@ -17,15 +17,15 @@ Unknown fields are rejected instead of being ignored.
 
 Training-mixture profiles select the 16 logical sources and their deterministic
 sampling policy. Evaluation profiles describe one ViDoRe dataset or the
-MIRACL-VISION English subset. The checked-in examples use the public
-repositories at revision `main`, so they can be run without first discovering
-repository commit hashes. For an archival or formal run, replace every
-`revision: main` value with the corresponding immutable Hugging Face commit.
+MIRACL-VISION English subset. Every model and dataset revision is pinned to
+the public commit used for the paper experiments; the full list is in
+[Datasets and Backbones](../docs/datasets-and-backbones.md#pinned-revisions).
 
 Each ViDoRe extraction file is a runnable single-dataset example using
-`vidore/arxivqa_test_subsampled`. To extract another benchmark dataset, change
-`dataset.id`, keep `split: test`, and write the artifact to the relative
-subdirectory used by the selected evaluation profile. The examples use
+`vidore/arxivqa_test_subsampled_beir`. To extract and index a whole suite, use
+[`scripts/prepare_vidore.py`](../scripts/prepare_vidore.py), which derives one
+profile per dataset and writes each artifact to the subdirectory expected by
+the evaluation profiles. The examples use
 PyTorch SDPA so FlashAttention is not required; users with a compatible
 FlashAttention installation may select `flash_attention_2`.
 

@@ -1,15 +1,5 @@
 # Troubleshooting
 
-## Pinning a formal run
-
-The example extraction profiles use public repositories at revision `main`.
-For an archived run, replace each revision with an immutable Hugging Face
-commit:
-
-```bash
-grep -R "revision: main" configs/extraction
-```
-
 ## A backbone adapter cannot be imported
 
 Install the matching optional dependency:

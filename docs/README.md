@@ -23,6 +23,5 @@ in strict YAML configurations.
 
 The top-level [README](../README.md) gives a compact end-to-end command
 sequence. The files under [`configs/`](../configs/README.md) are executable
-profiles containing the paper's scientific parameters. Extraction profiles
-leave public repository revisions at `main` for immediate use; replace those
-values with immutable commits when archiving a formal run.
+profiles containing the paper's scientific parameters, with every public model
+and dataset pinned to the commit used for the paper experiments.

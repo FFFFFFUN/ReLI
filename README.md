@@ -184,7 +184,15 @@ reli evaluate \
   --output-dir artifacts/evaluations/vidore_v1_colqwen25_reli
 ```
 
-Repeat step 4 for every dataset listed in the evaluation profile. Every
+Step 4 covers one dataset. To extract and index a whole suite in one command:
+
+```bash
+python scripts/prepare_vidore.py --backbone colqwen25 --suite vidore_v1 \
+  --checkpoint artifacts/checkpoints/colqwen25/sae_final.pt
+```
+
+All models and datasets are pinned to the public commits used in the paper
+([list](docs/datasets-and-backbones.md#pinned-revisions)). Every
 artifact records the dataset, model revision, checkpoint, and scientific
 configuration it was built from; `--resume` continues a compatible
 interrupted run and rejects an incompatible one. Run `reli <command> --help`
@@ -207,6 +215,7 @@ original dense page tokens, isolating the effect of reconstruction.
 configs/     YAML profiles with the paper's settings (extraction, training, indexing, evaluation)
 docs/        step-by-step guides and references
 examples/    minimal retrieval from a built index; custom local dataset
+scripts/     helper for extracting and indexing a full ViDoRe suite
 src/reli/    package: backbones, data, sae, training, indexing, retrieval, evaluation, cli
 tests/       unit tests
 ```

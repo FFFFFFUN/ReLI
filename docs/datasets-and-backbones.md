@@ -73,14 +73,29 @@ The adapters leave the VDR backbone frozen. They return raw CPU BF16 page and
 query token embeddings; shared downstream code performs L2 normalization
 before SAE encoding or MaxSim.
 
-## Pinning public inputs
+## Pinned revisions
 
-Extraction YAML requires an explicit model revision and dataset revision.
-The example profiles use `main` so they run against the public repositories
-without requiring commit discovery. Replace each `main` revision with an
-immutable public commit when archiving a formal run. The artifact records both
-the requested revision and the resolved model commit reported by the loaded
-backbone.
+Extraction YAML requires an explicit model revision and dataset revision. The
+committed profiles pin the public commits used for the paper experiments. The
+artifact records both the requested revision and the resolved model commit
+reported by the loaded backbone.
+
+| Input | Hugging Face ID | Revision |
+|---|---|---|
+| ColQwen2.5 | `vidore/colqwen2.5-v0.2` | `6f6fcdfd1a114dfe365f529701b33d66b9349014` |
+| Argus-9B | `DataScience-UIBK/Argus-Colqwen3.5-9b-v0-bf16` | `a9f6f9785a4d64d8bcadb40031d54cd9208a2d77` |
+| Nemotron-4B | `nvidia/nemotron-colembed-vl-4b-v2` | `0ed152d91f8ad4c5d48296b51c220f686641a398` |
+| Nemotron-8B | `nvidia/nemotron-colembed-vl-8b-v2` | `34b640612f311ed05a6c7c62c6564847ed555f5f` |
+| ColPali training set | `vidore/colpali_train_set` | `e13d3594064836f7fd69fad7e3d2b51065b335c7` |
+| VisRAG in-domain | `openbmb/VisRAG-Ret-Train-In-domain-data` | `9c2ecd955e15151b57c6e4ae7a7bb13dc5ad09d2` |
+| VisRAG synthetic | `openbmb/VisRAG-Ret-Train-Synthetic-data` | `507d2c6ddeb7bd6f940f7fbb0cd963ebb8e8a19d` |
+| multilingual VDR | `llamaindex/vdr-multilingual-train` | `6b92b5cae23d44509f1e05d7062befe5ec77f7c9` |
+| MIRACL-VISION | `nvidia/miracl-vision` (`en`) | `309e1696433408fbd555959cf1da968f3814f8b6` |
+
+ViDoRe V1 is loaded from the BEIR-format repositories
+`vidore/<dataset>_beir` (for example `vidore/arxivqa_test_subsampled_beir`);
+ViDoRe V2 uses `vidore/<dataset>` directly. The per-dataset revisions are
+listed in [`scripts/prepare_vidore.py`](../scripts/prepare_vidore.py).
 
 For a local mirror, `--data-dir` has two forms:
 

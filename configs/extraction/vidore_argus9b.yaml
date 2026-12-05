@@ -1,16 +1,18 @@
-# Runnable single-dataset ViDoRe example. Pin immutable revisions for archival runs.
+# Single-dataset ViDoRe example (arxivqa_test_subsampled).
+# Use scripts/prepare_vidore.py to extract and index a full suite.
+# Revisions pin the public commits used for the paper experiments.
 schema: reli.extract.v1
 artifact_type: evaluation
 
 dataset:
   kind: vidore
-  id: vidore/arxivqa_test_subsampled
+  id: vidore/arxivqa_test_subsampled_beir
   split: test
-  revision: main
+  revision: 4abc1ddbb7247b6bb1447227923c0b9ebef5dd49
 
 backbone:
   key: argus9b
-  revision: main
+  revision: a9f6f9785a4d64d8bcadb40031d54cd9208a2d77
   page_token_mode: all_valid
   use_fast: true
   attention_impl: sdpa

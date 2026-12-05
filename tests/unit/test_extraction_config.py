@@ -332,18 +332,14 @@ class ExtractionConfigTest(unittest.TestCase):
                 config = load_extraction_config(path)
                 self.assertEqual(config.schema, "reli.extract.v1")
                 self.assertEqual(config.backbone.page_token_mode, "all_valid")
-                self.assertEqual(config.backbone.revision, "main")
+                self.assertRegex(config.backbone.revision, r"^[0-9a-f]{40}$")
                 self.assertEqual(config.backbone.attention_impl, "sdpa")
                 if isinstance(config.dataset, EvaluationDatasetConfig):
-                    self.assertEqual(config.dataset.revision, "main")
+                    self.assertRegex(config.dataset.revision, r"^[0-9a-f]{40}$")
                 else:
                     self.assertTrue(config.dataset.revisions)
-                    self.assertTrue(
-                        all(
-                            revision == "main"
-                            for revision in config.dataset.revisions.values()
-                        )
-                    )
+                    for revision in config.dataset.revisions.values():
+                        self.assertRegex(revision, r"^[0-9a-f]{40}$")
                 seen_backbones.add(config.backbone.key)
 
         self.assertEqual(

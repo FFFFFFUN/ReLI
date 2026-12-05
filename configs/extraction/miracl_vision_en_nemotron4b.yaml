@@ -1,5 +1,5 @@
 # MIRACL-VISION data are supplied through the runtime data-root argument.
-# This public example follows main. Pin immutable revisions for archival runs.
+# Revisions pin the public commits used for the paper experiments.
 schema: reli.extract.v1
 artifact_type: evaluation
 
@@ -7,11 +7,11 @@ dataset:
   kind: miracl_vision
   id: nvidia/miracl-vision
   split: en
-  revision: main
+  revision: 309e1696433408fbd555959cf1da968f3814f8b6
 
 backbone:
   key: nemotron4b
-  revision: main
+  revision: 0ed152d91f8ad4c5d48296b51c220f686641a398
   page_token_mode: all_valid
   use_fast: true
   attention_impl: sdpa

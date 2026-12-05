@@ -5,8 +5,8 @@ indexing, and evaluation consume portable embedding artifacts.
 
 ## Evaluation embeddings
 
-Choose a backbone extraction profile, pin the model and dataset revisions, and
-run one dataset per output directory:
+Choose a backbone extraction profile and run one dataset per output
+directory:
 
 ```bash
 reli extract-embeddings \
@@ -15,8 +15,15 @@ reli extract-embeddings \
   --cache-dir cache/huggingface
 ```
 
-Set `dataset.id` in the ViDoRe template to the corresponding public dataset.
-The output path must match an `artifact_subdir` in the evaluation profile.
+The output path must match an `artifact_subdir` in the evaluation profile. To
+process a whole suite, run
+[`scripts/prepare_vidore.py`](../scripts/prepare_vidore.py); it writes one
+pinned profile per dataset and, given `--checkpoint`, also builds each index:
+
+```bash
+python scripts/prepare_vidore.py --backbone nemotron4b --suite vidore_v1 \
+  --checkpoint artifacts/checkpoints/nemotron4b/sae_final.pt --device cuda:0
+```
 
 For the MIRACL-VISION English export:
 
