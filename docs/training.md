@@ -1,6 +1,6 @@
 # Training
 
-ReLI trains one Top-\(K\) sparse autoencoder (SAE) for each frozen VDR
+ReLI trains one Top-$K$ sparse autoencoder (SAE) for each frozen VDR
 backbone. Training has two artifact-producing commands: retrieval-evidence
 construction and SAE optimization.
 
@@ -50,14 +50,14 @@ decodes a prefix of that same ranking.
 
 ### Boundary adaptation
 
-The current budget \(K_t\) decreases linearly from `start_budget` to
+The current budget $K_t$ decreases linearly from `start_budget` to
 `end_budget` over `anneal_fraction` of optimizer steps. A wider companion
-budget remains active when its clipped value exceeds \(K_t\), weighted by
+budget remains active when its clipped value exceeds $K_t$, weighted by
 `companion_weight`.
 
 The paper profiles use:
 
-| Backbone | Dictionary | Start \(K\) | End \(K\) | Selected recovery \(K_r\) |
+| Backbone | Dictionary | Start $K$ | End $K$ | Selected recovery $K_r$ |
 |---|---:|---:|---:|---:|
 | ColQwen2.5 | 16,384 | 32 | 8 | 16 |
 | Argus-9B | 16,384 | 64 | 16 | 32 |
@@ -78,7 +78,7 @@ committed YAML files are the authoritative paper profiles.
 
 ## Optimizer and reproducibility
 
-All four profiles use AdamW, learning rate \(3\times10^{-4}\), batch size
+All four profiles use AdamW, learning rate $3\times10^{-4}$, batch size
 4,096, five epochs, 1,000 warm-up steps, gradient clipping at 1.0, and seed 42.
 Training state is saved in `sae_latest.pt` after every epoch, allowing
 `--resume` to continue an identity-compatible run.

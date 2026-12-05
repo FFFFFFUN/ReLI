@@ -15,7 +15,7 @@ ReLI profile.
 ## H-Pool
 
 The hierarchical token-pooling baseline used `colpali-engine==0.3.13`, with
-pooling factor \(p=4\). This is the same ColPali-engine version pinned by the
+pooling factor $p=4$. This is the same ColPali-engine version pinned by the
 ReLI `colqwen` optional dependency.
 
 ## SSR-Tok

@@ -113,7 +113,7 @@ Retrieval fields:
 
 | Field | Meaning |
 |---|---|
-| `candidate_budget` | sparse shortlist size \(M\) |
+| `candidate_budget` | sparse shortlist size $M$ |
 | `query_feature_budget` | maximum query features after IDF pruning |
 | `page_batch_size` | pages per dense scan or reranking batch |
 | `reconstruction_chunk_tokens` | maximum token codes decoded per chunk |

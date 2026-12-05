@@ -5,7 +5,7 @@
 | frozen VDR backbones | [`src/reli/backbones/`](../src/reli/backbones) |
 | page/query embedding extraction | [`src/reli/data/extraction.py`](../src/reli/data/extraction.py) |
 | deterministic training mixture | [`src/reli/data/training_sources.py`](../src/reli/data/training_sources.py), [`sampling.py`](../src/reli/data/sampling.py) |
-| Top-\(K\) SAE | [`src/reli/sae/model.py`](../src/reli/sae/model.py) |
+| Top-$K$ SAE | [`src/reli/sae/model.py`](../src/reli/sae/model.py) |
 | access and recovery code prefixes | [`src/reli/representation/codes.py`](../src/reli/representation/codes.py) |
 | page/query sparse aggregation | [`src/reli/representation/aggregation.py`](../src/reli/representation/aggregation.py) |
 | page/query feature pruning | [`src/reli/representation/pruning.py`](../src/reli/representation/pruning.py) |

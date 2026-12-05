@@ -20,11 +20,11 @@ Build one bundle for every evaluation dataset.
 ## Shared ranked codes
 
 Each L2-normalized page token is encoded once at the larger of the access and
-recovery budgets. The access code takes the first \(K_a\) entries and the
-recovery code takes the first \(K_r\) entries from the same ranked activation
+recovery budgets. The access code takes the first $K_a$ entries and the
+recovery code takes the first $K_r$ entries from the same ranked activation
 list.
 
-The paper profiles use \(K_a=8\), \(K_r=16\) for ColQwen2.5, and \(K_r=32\)
+The paper profiles use $K_a=8$, $K_r=16$ for ColQwen2.5, and $K_r=32$
 for the other three backbones.
 
 ## Sparse access index
@@ -38,7 +38,7 @@ w_{p,f}=\sum_t \log(1+z_{p,t,f}).
 Only positive activations contribute. The page vector keeps the 1,500
 strongest pooled features with deterministic tie-breaking. The resulting
 document-feature matrix is stored as a portable CSR index with BM25
-\(k_1=1.5\) and \(b=0.75\).
+$k_1=1.5$ and $b=0.75$.
 
 At query time, the same pooling is applied to query-token codes. Query features
 are ranked by pooled weight times IDF, features without postings are removed,

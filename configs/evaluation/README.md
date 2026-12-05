@@ -16,7 +16,7 @@ system's warm-serving measurement.
 - MIRACL-VISION English: Nemotron-4B, three systems.
 
 The systems are `reli`, `stored_dense`, and `uncompressed`. ViDoRe uses a
-candidate budget of \(M=100\); MIRACL-VISION uses \(M=1500\). Every profile
+candidate budget of $M=100$; MIRACL-VISION uses $M=1500$. Every profile
 returns host-side Top-5 results. ColQwen2.5 uses the portable PyTorch
 reconstruction backend, while the Argus and Nemotron paper profiles select the
 Triton backend.

@@ -66,8 +66,8 @@ The uncompressed system scans the memory-mapped dense corpus in page batches.
 
 ## Candidate budgets and decoder backends
 
-The ViDoRe profiles use \(M=100\). The full MIRACL-VISION English profile uses
-\(M=1500\). Both use a query feature budget of 70 and return Top-5 results.
+The ViDoRe profiles use $M=100$. The full MIRACL-VISION English profile uses
+$M=1500$. Both use a query feature budget of 70 and return Top-5 results.
 
 ReLI reconstructs a bounded number of candidate tokens at a time. The PyTorch
 backend performs portable gather-and-sum decoding. The Triton backend fuses
