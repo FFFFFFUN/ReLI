@@ -17,6 +17,7 @@ authors:
     given-names: Xu-Cheng
 repository-code: "https://github.com/FFFFFFUN/ReLI"
 license: MIT
+version: 1.0.0
 keywords:
   - visual document retrieval
   - multi-vector retrieval
