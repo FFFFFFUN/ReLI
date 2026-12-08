@@ -234,11 +234,11 @@ tests/       unit tests
 If you find ReLI useful, please cite:
 
 ```bibtex
-@inproceedings{pan2027reli,
-  title     = {Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction},
-  author    = {Pan, Song-Liang and Yang, Chun and Dong, Chao and Wang, Da-Han and Zhu, Xiaobin and Yin, Xu-Cheng},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@article{pan2026reli,
+  title   = {Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction},
+  author  = {Pan, Song-Liang and Yang, Chun and Dong, Chao and Wang, Da-Han and Zhu, Xiaobin and Yin, Xu-Cheng},
+  journal = {arXiv preprint arXiv:2612.10866},
+  year    = {2026}
 }
 ```
 
