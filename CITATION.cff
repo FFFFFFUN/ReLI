@@ -40,6 +40,12 @@ preferred-citation:
     - family-names: Yin
       given-names: Xu-Cheng
   collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2612.10866
+      description: "arXiv version with appendices"
+    - type: url
+      value: "https://arxiv.org/abs/2612.10866"
   conference:
     name: "AAAI Conference on Artificial Intelligence (AAAI-27)"
   year: 2027

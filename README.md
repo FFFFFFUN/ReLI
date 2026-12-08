@@ -8,9 +8,7 @@ Song-Liang Pan, Chun Yang, Chao Dong, Da-Han Wang, Xiaobin Zhu, and Xu-Cheng Yin
 
 *AAAI Conference on Artificial Intelligence (AAAI-27), Main Track*
 
-<!-- Uncomment once the arXiv version is public:
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
--->
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10866-b31b1b.svg)](https://arxiv.org/abs/2612.10866)
 [![AAAI-27](https://img.shields.io/badge/AAAI-2027-1f5fa8.svg)](#citation)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](pyproject.toml)
 [![PyTorch 2.4+](https://img.shields.io/badge/PyTorch-2.4%2B-ee4c2c.svg)](pyproject.toml)

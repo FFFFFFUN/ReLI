@@ -25,6 +25,7 @@ dependencies = [
 ]
 
 [project.urls]
+Paper = "https://arxiv.org/abs/2612.10866"
 Repository = "https://github.com/FFFFFFUN/ReLI"
 
 [project.optional-dependencies]
